@@ -50,8 +50,11 @@ def health():
     return "OK", 200
 
 def run_web_server():
-    port = int(os.environ.get("PORT", 8000))
-    flask_app.run(host="0.0.0.0", port=port)
+    try:
+        port = int(os.environ.get("PORT", 8000))
+        flask_app.run(host="0.0.0.0", port=port)
+    except Exception as e:
+        print(f"⚠️ Web server port bind failed: {e}. Bot will still run in polling mode.")
 
 web_thread = threading.Thread(target=run_web_server, daemon=True)
 web_thread.start()
