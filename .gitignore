@@ -1,0 +1,22 @@
+# Database
+*.db
+*.sqlite3
+
+# Environment variables / Secrets
+.env
+*.env
+
+# Python caching & build
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Project specific
+bot.lock
+temp/
